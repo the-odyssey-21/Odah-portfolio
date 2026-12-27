@@ -8,3 +8,4 @@ A single static page (`index.html`): no build step and no dependencies.
 ## To do
 
 - [ ] Give each project a "View project" link.
+- [ ] Optimise the UI design.
