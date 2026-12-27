@@ -11,8 +11,10 @@
 <meta property="og:url" content="https://the-odyssey-21.github.io/Odah-portfolio/">
 <meta property="og:image" content="https://the-odyssey-21.github.io/Odah-portfolio/preview.png">
 <meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')</script>
 <style>
 :root{--bg:#0e1b2a;--card:#15283c;--line:#27405c;--text:#e8eef4;--mute:#9fb2c6;--gold:#e3b866}
+:root[data-theme=light]{--bg:#f7f8fa;--card:#fff;--line:#d5dee8;--text:#14222f;--mute:#4a5e73;--gold:#8a5a0a;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -51,10 +53,19 @@ ol.path ul{padding-left:18px;color:var(--mute);font-size:15px}
 footer.wrap{padding-top:24px;padding-bottom:40px;color:var(--mute);font-size:14px}
 @media(max-width:720px){header.wrap{flex-direction:column-reverse;align-items:flex-start;padding-top:36px}.mono{margin-left:0;width:110px;height:110px;font-size:36px}.job{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav.wrap{align-items:center}nav a.navcta{background:var(--gold);color:var(--bg);font-weight:700;border-radius:99px;padding:6px 18px;margin-right:0}
+.cta{background:linear-gradient(135deg,#f0cc84,#d99f45);color:#0e1b2a;border-radius:18px;padding:48px 24px;text-align:center}
+.cta h2{font-size:clamp(28px,4.5vw,40px);line-height:1.15}.cta p{max-width:520px;margin:10px auto 0}
+.cta .btn{border-color:#0e1b2a;transition:transform .15s}.cta .btn:hover{transform:translateY(-2px)}.cta .dark{background:#0e1b2a;color:#fff}.cta .line{color:#0e1b2a}
+.cta .also{margin-top:22px;font-size:14px}.cta .also a{color:#0e1b2a;font-weight:600}.cta a:focus-visible{outline-color:#0e1b2a}
+@media(prefers-reduced-motion:reduce){.cta .btn{transition:none}}
+#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:5px 14px;margin-left:12px;font:inherit;font-size:14px;cursor:pointer}
+@media(max-width:720px){nav.wrap{position:relative}#theme{position:absolute;right:20px;top:16px;margin:0}}
+#theme:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
-<nav class="wrap"><b>Mark Odah</b><div><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+<nav class="wrap"><b>Mark Odah</b><div><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a class="navcta" href="#contact">Hire me</a><button id="theme" type="button" hidden></button></div></nav>
 
 <header class="wrap">
   <div>
@@ -117,12 +128,21 @@ footer.wrap{padding-top:24px;padding-bottom:40px;color:var(--mute);font-size:14p
 </section>
 
 <section id="contact">
-  <h2>Let's talk</h2>
-  <p class="sub">Open to full-time, contract and project work.</p>
-  <a class="btn solid" href="mailto:markodah047@gmail.com">Email me</a><a class="btn" href="https://github.com/the-odyssey-21">GitHub</a><a class="btn" href="https://www.linkedin.com/in/mark-odah-50936610b">LinkedIn</a>
+  <div class="cta">
+    <h2>Need data you can trust?</h2>
+    <p>I build the pipelines and check what comes out of them. Tell me about the role or project.</p>
+    <a class="btn dark" href="mailto:markodah047@gmail.com?subject=Opportunity%20for%20Mark">Email me about a role &rarr;</a><a class="btn line" href="Mark_Odah_CV.pdf" download>Download CV</a>
+    <div class="also">Open to full-time, contract and project work &middot; <a href="https://www.linkedin.com/in/mark-odah-50936610b">LinkedIn</a> &middot; <a href="https://github.com/the-odyssey-21">GitHub</a></div>
+  </div>
 </section>
 </main>
 <footer class="wrap">Mark Ochieng Odah &middot; Nairobi, Kenya</footer>
 
+<script>
+const root=document.documentElement,btn=document.getElementById('theme');
+const label=()=>btn.textContent=root.dataset.theme==='light'?'\u263E Dark':'\u2600 Light';
+btn.onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}label()};
+label();btn.hidden=false;
+</script>
 </body>
 </html>
